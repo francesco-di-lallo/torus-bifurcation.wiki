@@ -26,7 +26,7 @@ Using PyDSTool.PyCont, I compute the curves of sne and the tr0 loops.
 
 To compute RHC, I compute the saddle point then find the unstable eigenvector. Perturbing slightly in this direction, I use this point as the initial condition of the flow to estimate the unstable manifold. This flow is computed until the distance between the flow and the saddle point in the region [1,2]x[0,1] (called the (1,0)-lift of the saddle point) is minimised.  
 
-This distance is denoted the Pontryagin Energy (PE) of the branch of the unstable manifold. A zero of PE is then a RHC point. I fix ![](https://latex.codecogs.com/png.latex?\Omega_x) and then apply a gradient-like descent algorithm. Experimentally, the plot of PE with fixed ![](https://latex.codecogs.com/png.latex?\Omega_x) is differentiable almost everywhere except for the zero. As a result standard gradient descent algorithm does not work. 
+This distance is denoted the Pontryagin Energy (PE) of the branch of the unstable manifold. A zero of PE is then a RHC point. I fix ![](https://latex.codecogs.com/png.latex?\Omega_x) and then apply Newton-Raphson method (NR) to find the zero. Experimentally, the plot of PE with fixed ![](https://latex.codecogs.com/png.latex?\Omega_x) is differentiable almost everywhere except for the zero. As a result standard gradient descent algorithm does not work. I multiply the error term in NR by a learning rate to ensure smooth convergence (results without this scaled rate did not converge smoothly and tended to oscillate around the zero).
 
 Once the zero is located, I increment ![](https://latex.codecogs.com/png.latex?\Omega_x) and use the previous zero as a starting seed for the next application of gradient descent. This then continues the RHC+ curve. 
 
