@@ -2,13 +2,13 @@
 This is a summary relevant to the problem at hand of part 2 of Simplest Bifurcation Diagrams of Monotone Vector Fields on a Torus (C Baesens and R S MacKay, 2018).
 BMK equations are coupled autonomous ODEs with monotone parameters of the form 
 
-<a href="https://www.codecogs.com/eqnedit.php?latex=\left\{\begin{matrix}&space;\dot{x}&space;=&space;\Omega_x-cos(2\pi&space;y)-\epsilon&space;cos(2\pi&space;x)\\&space;\dot{y}&space;=&space;\Omega_x-sin(2\pi&space;y)-\epsilon&space;sin(2\pi&space;x)&space;\end{matrix}\right." target="_blank"><img src="https://latex.codecogs.com/gif.latex?\left\{\begin{matrix}&space;\dot{x}&space;=&space;\Omega_x-cos(2\pi&space;y)-\epsilon&space;cos(2\pi&space;x)\\&space;\dot{y}&space;=&space;\Omega_x-sin(2\pi&space;y)-\epsilon&space;sin(2\pi&space;x)&space;\end{matrix}\right." title="\left\{\begin{matrix} \dot{x} = \Omega_x-cos(2\pi y)-\epsilon cos(2\pi x)\\ \dot{y} = \Omega_x-sin(2\pi y)-\epsilon sin(2\pi x) \end{matrix}\right." />
+![image](https://user-images.githubusercontent.com/63360787/80268409-9b7f7e00-869e-11ea-94d5-18f34f4c922c.png)
 
-for small epsilon greater than 0. Where <a href="https://www.codecogs.com/eqnedit.php?latex=\Omega&space;=&space;(\Omega_x,&space;\Omega_y)&space;\in&space;\mathbb{R}^2" target="_blank"><img src="https://latex.codecogs.com/gif.latex?\Omega&space;=&space;(\Omega_x,&space;\Omega_y)&space;\in&space;\mathbb{R}^2" title="\Omega = (\Omega_x, \Omega_y) \in \mathbb{R}^2" /></a> and ![](https://latex.codecogs.com/svg.latex?\mathbf{x}&space;=&space;(x,y)&space;\in&space;\mathbb{T}^2&space;=&space;\mathbb{R}^2/\mathbb{Z}^2)
+for small epsilon greater than 0. Where ![image](https://user-images.githubusercontent.com/63360787/80268422-b7831f80-869e-11ea-86d0-d335549de3e4.png) and ![image](https://user-images.githubusercontent.com/63360787/80268456-e8635480-869e-11ea-9d01-128dc3f7f8e4.png)
 
 ## Analysis 
 
-Analysing the equations, for parameters inside the region ![](https://latex.codecogs.com/svg.latex?1-\epsilon&space;<&space;\left&space;|&space;\Omega&space;\right&space;|&space;<&space;1&plus;\epsilon), the ODE has two fixed points. This is dubbed the resonance region, R. Inside R, the fixed points are one saddle and one node. Consequentially, the boundaries of R form curves of generic saddle-node bifurcations. 
+Analysing the equations, for parameters inside the region ![image](https://user-images.githubusercontent.com/63360787/80268516-8b1bd300-869f-11ea-829b-c4cdd55d4eef.png), the ODE has two fixed points. This is dubbed the resonance region, R. Inside R, the fixed points are one saddle and one node. Consequentially, the boundaries of R form curves of generic saddle-node bifurcations. 
 
 There are exactly 4 points that have trace 0 and det 0 and correspond to 4 Bogdanov-Takens points. Connecting these points along trace 0 loops create curves of neutral saddle (trace of the saddle point is 0) and curves of centre (trace of the node is 0) as such: 
 
@@ -33,8 +33,6 @@ Once the zero is located, I increment ![](https://latex.codecogs.com/png.latex?\
 To compute the RHC- curve, I apply the same methodology described above except computing the Pontryagin Energy of the stable manifold by perturbing the (1,0)-lift of the saddle point along the unstable manifold in the negative direction.
 
 The intersection of these two curves is the N point.
-
-In theory I can compute the N point directly (without going via RHC curves) by applying gradient descent to the sum of PEs of the system. The only zero will be at an N point at it will be unique since distances are non-negative.
 
 ## Progression
 In a communication with Baesens and MacKay, they suspect that adding coefficients to the sines and cosines will create a suitable parameter regime to move the Necklace point inside the tr0 loop. Using this repo I should be able to directly numerically study such generalised BMK equations.
